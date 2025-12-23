@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Identitas Bayi - [bara]</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #87CEEB 0%, #4682B4 100%);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            text-align: left;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #4682B4;
+            padding-bottom: 20px;
+        }
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 30px;
+            border: 3px solid #4682B4;
+        }
+        .name {
+            font-size: 2.5em;
+            color: #4682B4;
+            margin: 0;
+            font-weight: bold;
+        }
+        .subtitle {
+            font-size: 16px;
+            color: #555;
+            margin: 5px 0;
+        }
+        .section {
+            margin-bottom: 25px;
+        }
+        .section h2 {
+            font-size: 22px;
+            color: #4682B4;
+            border-left: 4px solid #4682B4;
+            padding-left: 15px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .section p, .section ul {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+        .section ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+        .section li {
+            margin-bottom: 8px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: linear-gradient(45deg, #4682B4, #5F9EA0);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            background: linear-gradient(45deg, #5F9EA0, #4682B4);
+        }
+        .btn.secondary {
+            background: linear-gradient(45deg, #B0E0E6, #87CEEB);
+            color: #333;
+        }
+        .btn.secondary:hover {
+            background: linear-gradient(45deg, #87CEEB, #B0E0E6);
+        }
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .photo-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .photo-item:hover {
+            transform: scale(1.02);
+        }
+        img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .photo-item:hover img {
+            transform: scale(1.05);
+        }
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 8px;
+            text-align: center;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .photo-item:hover .photo-caption {
+            opacity: 1;
+        }
+        .footer {
+            text-align: center;
+            font-size: 14px;
+            margin-top: 30px;
+            color: #555;
+            background: #F0F8FF;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        /* Modal Styles for Gallery */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            max-width: 80%;
+            max-height: 80%;
+            border-radius: 10px;
+        }
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Responsivitas untuk HP (maksimal 768px lebar layar) - Penyesuaian minimal untuk kesamaan */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px; /* Sedikit kurangi padding untuk layar kecil */
+            }
+            .container {
+                padding: 30px; /* Kurangi padding container sedikit */
+                border-radius: 12px; /* Sedikit kurangi radius */
+            }
+            .profile-photo {
+                width: 100px; /* Kurangi ukuran foto agar proporsional tapi tetap bulat */
+                height: 100px;
+                margin-right: 20px; /* Kurangi margin kanan */
+            }
+            .name {
+                font-size: 2.2em; /* Kurangi font sedikit agar muat */
+            }
+            .subtitle {
+                font-size: 15px;
+            }
+            .section h2 {
+                font-size: 20px; /* Sedikit kurangi */
+                padding-left: 12px;
+            }
+            .section p, .section ul {
+                font-size: 15px; /* Kurangi font sedikit untuk readability */
+            }
+            .photo-grid {
+                gap: 12px; /* Kurangi gap sedikit agar lebih kompak tapi tetap grid */
+            }
+            .buttons {
+                gap: 12px; /* Kurangi gap tombol */
+            }
+            .btn {
+                padding: 9px 18px; /* Kurangi padding tombol sedikit */
+                font-size: 15px;
+            }
+            .footer {
+                font-size: 13px;
+                padding: 12px;
+            }
+            .modal-content {
+                max-width: 85%; /* Sedikit lebih besar di modal untuk HP */
+                max-height: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <img src="img 1.png" alt="Foto Profil Bara" class="profile-photo">
+            <div>
+                <h1 class="name">Muhammad Barra Arkanza Naufal</h1>
+                <p class="subtitle">Bayi seperti baby boss</p>
+            </div>
+        </div>
+
+        <!-- Informasi Pribadi -->
+        <div class="section">
+            <h2>Informasi Pribadi</h2>
+            <ul>
+                <li><strong>Nama Lengkap:</strong> Muhammad Barra Arkanza Naufal</li>
+                <li><strong>Tempat & Tanggal Lahir:</strong> Pontianak, 05 Mei 2023</li>
+                <li><strong>Hobi:</strong> Makan Burger</li>
+            </ul>
+        </div>
+
+        <!-- Riwayat Hidup -->
+        <div class="section">
+            <h2>Riwayat Hidup</h2>
+            <p>Bara lahir di Pontianak pada tanggal 5 Mei 2023, membawa kegembiraan dan cinta ke dalam keluarga. Sejak hari pertama, ia telah menjadi sumber inspirasi dengan senyumnya yang manis dan energi yang tak pernah habis. Perjalanan hidupnya dimulai dengan momen-momen berharga yang diabadikan dalam galeri di bawah ini.</p>
+        </div>
+
+        <!-- Hobi dan Minat -->
+        <div class="section">
+            <h2>Hobi dan Minat</h2>
+            <ul>
+                <li>Makan Burger – Favoritnya yang paling digemari.</li>
+                <li>Bermain dan tersenyum – Membuat hari-hari keluarga lebih ceria, kadang nakal sihh</li>
+                <li>Eksplorasi dunia kecilnya – Dari rumah hingga luar ruangan.</li>
+            </ul>
+        </div>
+
+        <!-- Galeri Momen -->
+        <div class="section">
+            <h2>Galeri Momen</h2>
+            <p>Berikut adalah beberapa momen berharga dalam perjalanan hidup Bara, yang menunjukkan perkembangannya yang luar biasa.</p>
+            <div class="photo-grid">
+                <div class="photo-item" onclick="openModal('img 1.png')">
+                    <img src="img 1.png" alt="Foto Bayi 1 - 1 bulan">
+                    <div class="photo-caption">1 Bulan - Awal Perjalanan</div>
+                </div>
+                <div class="photo-item" onclick="openModal('img 2.png')">
+                    <img src="img 2.png" alt="Foto Bayi 2 - Baju Merah">
+                    <div class="photo-caption">Baju Merah - Gaya Kecil</div>
+                </div>
+                <div class="photo-item" onclick="openModal('img 5.jpeg')">
+                    <img src="img 5.jpeg" alt="Foto Bayi 3 - Foto Diluar">
+                    <div class="photo-caption">Foto Diluar - Petualangan Pertama</div>
+                </div>
+                <div class="photo-item" onclick="openModal('img 3.png')">
+                    <img src="img 3.png" alt="Foto Bayi 4 - Foto senyum">
+                    <div class="photo-caption">Foto Senyum - Kebahagiaan Murni</div>
+                </div>
+                <div class="photo-item" onclick="openModal('img 8.jpeg')">
+                    <img src="img 8.jpeg" alt="Foto Bayi 5 - Main Sepeda">
+                    <div class="photo-caption">Main Sepeda - Aktivitas Seru</div>
+                </div>
+                <div class="photo-item" onclick="openModal('img 6.jpeg')">
+                    <img src="img 6.jpeg" alt="Foto Bayi 6 - Di Rumah">
+                    <div class="photo-caption">Di Rumah - Kenyamanan Keluarga</div>
+                </div>
+                <div class="photo-item" onclick="openModal('img 10.jpeg')">
+                    <img src="img 10.jpeg" alt="Foto Bayi 7 - bersama abang">
+                    <div class="photo-caption">bersama abang - abang guweh</div>    
+                </div>
+                <div class="photo-item" onclick="openModal('img 11.jpeg')">
+                    <img src="img 11.jpeg" alt="Foto Bayi 8 - bersama abang">
+                    <div class="photo-caption">Magang - Proyek pertama</div>  
+                </div>
+            </div>
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div class="buttons">
+            <a href="#" class="btn">Edit Profil</a>
+            <a href="#" class="btn secondary">Share Profil</a>
+            <a href="#" class="btn">Download Galeri</a>
+            <a href="#" class="btn secondary">Hubungi Kami</a>
+            <a href="#" class="btn">Tambah Momen</a>
+        </div>
+
+        <!-- Footer -->
+        <p class="footer">
+            Profil ini dibuat dengan penuh dedikasi untuk merayakan perjalanan hidup Bara tercinta. Jika Anda memiliki pertanyaan atau ingin menambahkan detail lebih lanjut, silakan hubungi kami. Terima kasih atas kunjungannya.
+        </p>
+    </div>
+
+    <!-- Modal for Gallery -->
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        function openModal(src) {
+            document.getElementById('modalImage').src = src;
+            document.getElementById('imageModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside the image
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('imageModal')) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
